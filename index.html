@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Yasu & Yurisa — Undangan Pernikahan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tone.js untuk Backsound Musik Romantis Synthesized (Bebas Broken Link) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        yellow: {
+                            50: '#FAF8F5',
+                            100: '#F4EFE6',
+                            200: '#E8DFD1',
+                            300: '#D5C4AB',
+                        },
+                        yellow: {
+                            400: '#C8A97E',
+                            500: '#B08D57',
+                            600: '#8F6E3E',
+                        },
+                        charcoal: {
+                            800: '#2C2A29',
+                            900: '#1C1B1A',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-up': 'fadeUp 0.9s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar untuk tampilan editorial bersih */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C4AB;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B08D57;
+        }
+
+        /* Bentuk lengkung (Arch Frame) khas Dcreative Invitation */
+        .arch-frame {
+            border-top-left-radius: 9999px;
+            border-top-right-radius: 9999px;
+            border-bottom-left-radius: 1.5rem;
+            border-bottom-right-radius: 1.5rem;
+        }
+
+        .arch-pill {
+            border-radius: 9999px;
+        }
+
+        /* Kelas animasi scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transisi layar sampul pembuka */
+        #cover-overlay {
+            transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+        }
+        #cover-overlay.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Efek kaca buram lembut */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-yellow-400 text-charcoal-800 font-sans antialiased selection:bg-yellow-400 selection:text-white overflow-hidden" id="main-body">
+
+    <!-- ===================================================================== -->
+    <!-- 1. COVER OVERLAY (SAMPUL PEMBUKA UNDANGAN)                            -->
+    <!-- ===================================================================== -->
+    <div id="cover-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-charcoal-900 text-yellow-50 px-6 py-10 overflow-y-auto">
+        <!-- Background Image dengan Overlay Gelap Elegan -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://i.pinimg.com/1200x/11/be/16/11be16f07c77d4491eca84860c492043.jpg" 
+                onerror="this.src='https://placehold.co/1200x1600/2C2A29/FAF8F5?text=Yasu+%26+Yurisa'"
+                alt="Wedding Cover" 
+                class="w-full h-full object-cover object-center opacity-45 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal-900/70 via-charcoal-900/50 to-charcoal-900/95"></div>
+        </div>
+
+        <!-- Ornamen Floral SVG Tipis di Atas -->
+        <div class="relative z-10 text-center mt-4">
+            <p class="font-serif uppercase tracking-[0.35em] text-xs text-yellow-200 font-medium mb-2 italic">
+                <i class="fa-solid fa-heart text-nude-400 text-xs mr-1"></i> The Wedding of
+            </p>
+            <div class="w-12 h-[1px] bg-yellow-400/70 mx-auto"></div>
+        </div>
+
+        <!-- Bingkai Arch Tengah & Nama Mempelai -->
+        <div class="relative z-10 flex flex-col items-center text-center my-auto py-6">
+            <div class="w-44 h-60 sm:w-52 sm:h-72 arch-frame p-1.5 border border-yellow-400/60 mb-6 shadow-2xl animate-float">
+                <img 
+                    src="https://i.pinimg.com/1200x/11/be/16/11be16f07c77d4491eca84860c492043.jpg" 
+                    onerror="this.src='https://placehold.co/600x800/3D3A38/FAF8F5?text=R+%26+N'"
+                    alt="Yasu & Yurisa" 
+                    class="w-full h-full object-cover arch-frame"
+                >
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl font-semibold tracking-tight text-white mb-2">
+                Yasu <span class="italic font-normal text-yellow-400">&amp;</span> Yurisa
+            </h1>
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-yellow-200">
+                Minggu, 20 Desember 2027
+            </p>
+        </div>
+
+        <!-- Kartu Nama Tamu & Tombol Buka Undangan -->
+        <div class="relative z-10 w-full max-w-sm text-center bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-xl">
+            <p class="text-xs text-yellow-200 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h2 id="guest-name-display" class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">
+                Tamu Undangan
+            </h2>
+            <p class="text-[11px] text-yellow-300 mb-5">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
+            
+            <button 
+                id="btn-open-invitation"
+                class="w-full py-3.5 px-6 bg-yellow-500 hover:bg-yellow-400 active:scale-[0.98] text-white font-medium text-sm rounded-full shadow-lg shadow-yellow-500/30 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+                <i data-lucide="mail-open" class="w-4 h-4"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA UNDANGAN (MOBILE-FIRST FRAME DENGAN LAYOUT EDITORIAL)     -->
+    <!-- ===================================================================== -->
+    <div class="max-w-xl mx-auto bg-yellow-200 min-h-screen shadow-2xl relative overflow-x-hidden pb-24">
+
+        <!-- TOMBOL MUSIK MELAYANG (FLOATING AUDIO CONTROL) -->
+        <button 
+            id="btn-music-toggle" 
+            aria-label="Putar atau Jeda Musik"
+            class="fixed bottom-20 right-4 sm:right-8 z-40 w-11 h-11 rounded-full bg-charcoal-900/85 text-yellow-400 border border-yellow-400/40 shadow-lg backdrop-blur-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+        >
+            <i id="music-icon" data-lucide="disc-3" class="w-5 h-5 animate-spin-slow"></i>
+        </button>
+
+        <!-- NOTIFIKASI TOAST PENGGANTI ALERT() -->
+        <div id="toast-notification" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+            <div class="bg-charcoal-900 text-yellow-50 px-5 py-3 rounded-full shadow-xl border border-yellow-400/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-yellow-400 shrink-0"></i>
+                <span id="toast-message">Berhasil disalin!</span>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO SECTION & COUNTDOWN                                       -->
+        <!-- ================================================================= -->
+        <section id="home" class="relative min-h-[92vh] flex flex-col justify-between items-center text-center px-6 pt-12 pb-14 overflow-hidden">
+            <!-- Dekorasi Garis Lengkung Latar -->
+            <div class="absolute inset-x-4 top-6 bottom-6 border-4  border-yellow-400 arch-frame pointer-events-none"></div>
+
+            <div class="relative z-10 mt-5 reveal">
+                <span class="inline-block font-serif px-4 py-1 rounded-full bg-yellow-100 border border-yellow-400/30 text-[11px] uppercase tracking-[0.28em] text-yellow-600 font-semibold">
+                    We Are Getting Married
+                </span>
+            </div>
+
+            <!-- Bingkai Foto Utama dengan Animasi Lembut -->
+            <div class="relative z-10 my-6 reveal">
+                <div class="relative w-64 h-80 sm:w-72 sm:h-96 mx-auto">
+                    <!-- Bingkai Offset -->
+                    <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 border border-yellow-500/50 arch-frame"></div>
+                    <img 
+                        src="https://i.pinimg.com/1200x/11/be/16/11be16f07c77d4491eca84860c492043.jpg" 
+                        onerror="this.src='https://placehold.co/700x900/E8DFD1/2C2A29?text=Yasu+%26+Yurisa'"
+                        alt="Prewedding Yasu dan Yurisa" 
+                        class="relative w-full h-full object-cover arch-frame shadow-xl"
+                    >
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl font-bold text-charcoal-900 mt-8 mb-2">
+                    Yasu <span class="italic font-normal text-yellow-500">&amp;</span> Yurisa
+                </h1>
+                <p class="text-sm text-charcoal-800/75 tracking-widest uppercase">
+                    20 . 12 . 2027 &bull; Bogor
+                </p>
+            </div>
+
+            <!-- Hitung Mundur (Countdown Timer) -->
+            <div class="relative z-10 w-full max-w-md reveal">
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3 bg-white/80 backdrop-blur-sm border border-yellow-200 p-3.5 rounded-3xl shadow-sm">
+                    <div class="bg-yellow-50 rounded-2xl py-2.5 px-1">
+                        <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-yellow-600">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal-800/60">Hari</span>
+                    </div>
+                    <div class="bg-yellow-50 rounded-2xl py-2.5 px-1">
+                        <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-yellow-600">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal-800/60">Jam</span>
+                    </div>
+                    <div class="bg-yellow-50 rounded-2xl py-2.5 px-1">
+                        <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-yellow-600">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal-800/60">Menit</span>
+                    </div>
+                    <div class="bg-yellow-50 rounded-2xl py-2.5 px-1">
+                        <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-yellow-600">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal-800/60">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Simpan ke Kalender -->
+                <a 
+                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Yasu+%26+Yurisa&dates=20261220T010000Z/20261220T070000Z&details=Merupakan+suatu+kehormatan+bagi+kami+apabila+Bapak/Ibu/Saudara/i+berkenan+hadir.&location=The+Dharmawangsa+Jakarta" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full bg-charcoal-900 text-yellow-50 text-xs font-medium hover:bg-yellow-600 transition-colors shadow-md"
+                >
+                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-yellow-400"></i>
+                    <span>Simpan Tanggal (Google Calendar)</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. AYAT SUCI / QUOTE PERNIKAHAN                                   -->
+        <!-- ================================================================= -->
+        <section class="px-6 py-12 bg-pink-300 border-y border-yellow-200/80 text-center reveal">
+            <div class="max-w-md mx-auto">
+                <!-- Ikon Ornamen SVG -->
+                <svg class="w-8 h-8 mx-auto mb-4 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <p class="font-serif italic text-xl sm:text-2xl leading-relaxed text-charcoal-800 mb-4">
+                    “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.”
+                </p>
+                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-600">
+                    QS. Ar-Rum : 21
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. PROFIL MEMPELAI (BRIDE & GROOM)                                -->
+        <!-- ================================================================= -->
+        <section id="couple" class="px-6 py-16 text-center">
+            <div class="reveal mb-12">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-600 font-semibold mb-2">Assalamu’alaikum Wr. Wb.</p>
+                <h2 class="font-serif text-4xl font-bold text-charcoal-900 mb-3">Mempelai Berbahagia</h2>
+                <p class="text-xs sm:text-sm text-charcoal-800/75 max-w-sm mx-auto leading-relaxed">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggaYasun pernikahan putra-putri kami:
+                </p>
+            </div>
+
+            <!-- Kartu Mempelai Pria -->
+            <div class="reveal mb-10 bg-white rounded-3xl p-6 sm:p-8 border border-yellow-200 shadow-sm">
+                <div class="w-44 h-56 mx-auto arch-frame p-1.5 border border-yellow-400/60 mb-5">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/500x650/E8DFD1/2C2A29?text=Yasu'"
+                        alt="Mempelai Pria" 
+                        class="w-full h-full object-cover arch-frame"
+                    >
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-charcoal-900">Muhamad Ilyas</h3>
+                <p class="text-xs text-yellow-600 font-medium mt-1 mb-3">Putra Pertama dari</p>
+                <p class="text-sm text-charcoal-800/80 leading-relaxed">
+                    Bapak Hj. Syamsudin <br>&amp; Ibu Hj. Dewi Winarni
+                </p>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-4 px-4 py-1.5 rounded-full bg-yellow-100 text-charcoal-800 hover:bg-yellow-500 hover:text-white transition-colors text-xs">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                    <span>@yasu_dahlah_</span>
+                </a>
+            </div>
+
+            <!-- Simbol Dan (&) -->
+            <div class="reveal my-4">
+                <span class="font-serif italic text-5xl text-yellow-500">&amp;</span>
+            </div>
+
+            <!-- Kartu Mempelai Wanita -->
+            <div class="reveal mt-6 bg-white rounded-3xl p-6 sm:p-8 border border-yellow-200 shadow-sm">
+                <div class="w-44 h-56 mx-auto arch-frame p-1.5 border border-yellow-400/60 mb-5">
+                    <img 
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/500x650/E8DFD1/2C2A29?text=Yurisa'"
+                        alt="Mempelai Wanita" 
+                        class="w-full h-full object-cover arch-frame"
+                    >
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-charcoal-900">Yurisa Iryolusiadivi</h3>
+                <p class="text-xs text-yellow-600 font-medium mt-1 mb-3">Putri Kedua dari</p>
+                <p class="text-sm text-charcoal-800/80 leading-relaxed">
+                    Bapak Anis Baswedan <br>&amp; Ibu IIn 
+                </p>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-4 px-4 py-1.5 rounded-full bg-yellow-100 text-charcoal-800 hover:bg-yellow-500 hover:text-white transition-colors text-xs">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                    <span>@yrisa_</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. RANGKAIAN ACARA & LOKASI (SAVE THE DATE)                       -->
+        <!-- ================================================================= -->
+        <section id="event" class="px-6 py-16 bg-charcoal-900 text-yellow-50 rounded-t-[2.5rem] rounded-b-[2.5rem] mx-2 shadow-xl">
+            <div class="text-center reveal mb-10">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-400 font-semibold mb-2">Save The Date</p>
+                <h2 class="font-serif text-4xl font-bold text-white">Rangkaian Acara</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card Akad Nikah -->
+                <div class="reveal bg-white/5 border border-yellow-400/30 rounded-3xl p-6 sm:p-7 text-center backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-semibold text-yellow-400 mb-2">Akad Nikah</h3>
+                    <div class="space-y-1.5 text-sm text-yellow-200 mb-5">
+                        <p class="font-semibold text-white">Minggu, 20 Desember 2026</p>
+                        <p class="flex items-center justify-center gap-1.5 text-xs text-yellow-300">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-yellow-400"></i>
+                            Pukul 08.00 – 10.00 WIB
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-xs text-yellow-300 leading-relaxed">
+                        <p class="font-semibold text-white text-sm mb-1">The Dharmawangsa Jakarta</p>
+                        <p>Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan</p>
+                    </div>
+                </div>
+
+                <!-- Card Resepsi Pernikahan -->
+                <div class="reveal bg-white/5 border border-yellow-400/30 rounded-3xl p-6 sm:p-7 text-center backdrop-blur-sm">
+                    <div class="w-12 h-12 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-semibold text-yellow-400 mb-2">Resepsi Pernikahan</h3>
+                    <div class="space-y-1.5 text-sm text-yellow-200 mb-5">
+                        <p class="font-semibold text-white">Minggu, 20 Desember 2026</p>
+                        <p class="flex items-center justify-center gap-1.5 text-xs text-yellow-300">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-yellow-400"></i>
+                            Pukul 11.00 – 14.00 WIB
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-xs text-yellow-300 leading-relaxed">
+                        <p class="font-semibold text-white text-sm mb-1">Grand Ballroom — The Dharmawangsa</p>
+                        <p>Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peta Google Maps & Tombol Petunjuk Arah -->
+            <div class="reveal mt-8 text-center">
+                <div class="rounded-3xl overflow-hidden border border-yellow-400/30 h-52 mb-4 bg-charcoal-800">
+                    <iframe 
+                        title="Lokasi Pernikahan"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.152845928378!2d106.80169677586843!3d-6.243578961138632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f16944028d25%3A0x89643a99581a02c2!2sThe%20Dharmawangsa%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                        class="w-full h-full border-0 grayscale contrast-125 opacity-90" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a 
+                    href="https://maps.google.com/?q=The+Dharmawangsa+Jakarta" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-yellow-500 hover:bg-yellow-400 text-white text-xs sm:text-sm font-medium transition-all shadow-lg"
+                >
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    <span>Buka Google Maps</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. LOVE STORY TIMELINE                                            -->
+        <!-- ================================================================= -->
+        <section class="px-6 py-16">
+            <div class="text-center reveal mb-12">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-600 font-semibold mb-2">Our Journey</p>
+                <h2 class="font-serif text-4xl font-bold text-charcoal-900">Kisah Cinta Kami</h2>
+            </div>
+
+            <div class="relative border-l-2 border-yellow-400/50 ml-4 space-y-8">
+                <!-- Item 1 -->
+                <div class="reveal relative pl-7">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-yellow-500 ring-4 ring-yellow-50"></span>
+                    <span class="text-xs font-bold text-yellow-600 tracking-wider uppercase">2022 • Awal Pertemuan</span>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal-900 mt-0.5 mb-1.5">Pertama Kali Bertemu</h3>
+                    <p class="text-xs sm:text-sm text-charcoal-800/75 leading-relaxed bg-white p-4 rounded-2xl border border-yellow-200">
+                        Dipertemukan secara tidak sengaja dalam sebuah pameran seni dan arsitektur di Jakarta. Obrolan singkat tentang kopi dan desain menjadi awal dari segalanya.
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="reveal relative pl-7">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-yellow-500 ring-4 ring-yellow-50"></span>
+                    <span class="text-xs font-bold text-yellow-600 tracking-wider uppercase">2023 • Menjalin Komitmen</span>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal-900 mt-0.5 mb-1.5">Melangkah Bersama</h3>
+                    <p class="text-xs sm:text-sm text-charcoal-800/75 leading-relaxed bg-white p-4 rounded-2xl border border-yellow-200">
+                        Setelah saling mengenal lebih dalam, kami memutuskan untuk berkomitmen dan saling mendukung impian masing-masing dalam suka maupun duka.
+                    </p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="reveal relative pl-7">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-yellow-500 ring-4 ring-yellow-50"></span>
+                    <span class="text-xs font-bold text-yellow-600 tracking-wider uppercase">2026 • Lamaran & Pernikahan</span>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal-900 mt-0.5 mb-1.5">Menuju Ibadah Terpanjang</h3>
+                    <p class="text-xs sm:text-sm text-charcoal-800/75 leading-relaxed bg-white p-4 rounded-2xl border border-yellow-200">
+                        Atas restu kedua orang tua, kami memantapkan hati untuk mengikat janji suci pernikahan di bulan Desember 2026.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. GALERI FOTO & LIGHTBOX PREVIEW                                 -->
+        <!-- ================================================================= -->
+        <section id="gallery" class="px-6 py-14 bg-yellow-100/70 border-y border-yellow-200">
+            <div class="text-center reveal mb-10">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-600 font-semibold mb-2">Captured Moments</p>
+                <h2 class="font-serif text-4xl font-bold text-charcoal-900">Galeri Bahagia</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal">
+                <div class="col-span-2 h-60 sm:h-72 rounded-3xl overflow-hidden group cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" 
+                        onerror="this.src='https://placehold.co/900x600/E8DFD1/2C2A29?text=Gallery+1'"
+                        alt="Gallery 1" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                </div>
+                <div class="h-52 sm:h-64 rounded-3xl overflow-hidden group cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/600x700/E8DFD1/2C2A29?text=Gallery+2'"
+                        alt="Gallery 2" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                </div>
+                <div class="h-52 sm:h-64 rounded-3xl overflow-hidden group cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/600x700/E8DFD1/2C2A29?text=Gallery+3'"
+                        alt="Gallery 3" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                </div>
+                <div class="h-48 sm:h-56 rounded-3xl overflow-hidden group cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/600x600/E8DFD1/2C2A29?text=Gallery+4'"
+                        alt="Gallery 4" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                </div>
+                <div class="h-48 sm:h-56 rounded-3xl overflow-hidden group cursor-pointer shadow-sm" onclick="openLightbox(this.querySelector('img').src)">
+                    <img 
+                        src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" 
+                        onerror="this.src='https://placehold.co/600x600/E8DFD1/2C2A29?text=Gallery+5'"
+                        alt="Gallery 5" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 8. LOVE GIFT / AMPLOP DIGITAL                                     -->
+        <!-- ================================================================= -->
+        <section id="gift" class="px-6 py-16 text-center">
+            <div class="reveal mb-8">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-600 font-semibold mb-2">Wedding Gift</p>
+                <h2 class="font-serif text-4xl font-bold text-charcoal-900 mb-3">Tanda Kasih</h2>
+                <p class="text-xs sm:text-sm text-charcoal-800/75 max-w-sm mx-auto leading-relaxed">
+                    Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+                </p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- Kartu Rekening 1 (BCA) -->
+                <div class="bg-gradient-to-br from-charcoal-900 to-charcoal-800 text-yellow-50 p-6 rounded-3xl shadow-lg text-left relative overflow-hidden border border-yellow-400/30">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-bold tracking-wider text-lg text-yellow-400">BANK BCA</span>
+                        <i data-lucide="credit-card" class="w-6 h-6 text-yellow-400/70"></i>
+                    </div>
+                    <p class="text-xs text-yellow-300 mb-1">Nomor Rekening</p>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span id="rek-bca" class="font-mono text-xl sm:text-2xl font-semibold tracking-wider text-white">8720 4910 22</span>
+                        <button 
+                            onclick="copyToClipboard('8720491022', 'Nomor Rekening BCA')"
+                            class="px-3.5 py-2 rounded-full bg-yellow-500 hover:bg-yellow-400 text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-yellow-200 uppercase tracking-wider">a.n. Muhamad Ilyas</p>
+                </div>
+
+                <!-- Kartu Rekening 2 (Mandiri) -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm text-left border border-yellow-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="font-bold tracking-wider text-lg text-charcoal-900">BANK MANDIRI</span>
+                        <i data-lucide="wallet" class="w-6 h-6 text-yellow-500"></i>
+                    </div>
+                    <p class="text-xs text-charcoal-800/60 mb-1">Nomor Rekening</p>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-mono text-xl sm:text-2xl font-semibold tracking-wider text-charcoal-900">1240 0981 7721</span>
+                        <button 
+                            onclick="copyToClipboard('124009817721', 'Nomor Rekening Mandiri')"
+                            class="px-3.5 py-2 rounded-full bg-charcoal-900 hover:bg-yellow-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-charcoal-800/75 uppercase tracking-wider">a.n. Yurisa Iryolusiadivi</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 9. RSVP & BUKU TAMU (UCAPAN & DOA)                                -->
+        <!-- ================================================================= -->
+        <section id="rsvp" class="px-6 py-14 bg-yellow-100/80 border-t border-yellow-200">
+            <div class="text-center reveal mb-8">
+                <p class="text-xs uppercase tracking-[0.28em] text-yellow-600 font-semibold mb-2">RSVP &amp; Wishes</p>
+                <h2 class="font-serif text-4xl font-bold text-charcoal-900 mb-2">Ucapan &amp; Konfirmasi</h2>
+                <p class="text-xs sm:text-sm text-charcoal-800/75">
+                    Kirimkan doa restu serta konfirmasi kehadiran Anda pada acara kami.
+                </p>
+            </div>
+
+            <!-- Form Input Ucapan -->
+            <form id="wishes-form" class="reveal bg-white p-6 rounded-3xl border border-yellow-200 shadow-sm space-y-4 mb-8">
+                <div>
+                    <label for="sender-name" class="block text-xs font-semibold text-charcoal-800 mb-1.5">Nama Lengkap</label>
+                    <input 
+                        type="text" 
+                        id="sender-name" 
+                        required 
+                        placeholder="Masukkan nama Anda..."
+                        class="w-full px-4 py-3 rounded-2xl bg-yellow-50 border border-yellow-200 text-sm focus:outline-none focus:border-yellow-500 transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="attendance" class="block text-xs font-semibold text-charcoal-800 mb-1.5">Konfirmasi Kehadiran</label>
+                    <select 
+                        id="attendance" 
+                        class="w-full px-4 py-3 rounded-2xl bg-yellow-50 border border-yellow-200 text-sm focus:outline-none focus:border-yellow-500 transition-colors"
+                    >
+                        <option value="Hadir">Ya, Saya Akan Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="wish-message" class="block text-xs font-semibold text-charcoal-800 mb-1.5">Ucapan &amp; Doa Restu</label>
+                    <textarea 
+                        id="wish-message" 
+                        rows="3" 
+                        required 
+                        placeholder="Tuliskan ucapan dan doa terbaik untuk kedua mempelai..."
+                        class="w-full px-4 py-3 rounded-2xl bg-yellow-50 border border-yellow-200 text-sm focus:outline-none focus:border-yellow-500 transition-colors resize-none"
+                    ></textarea>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-3.5 px-6 rounded-full bg-yellow-500 hover:bg-yellow-600 text-white font-medium text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Kirim Ucapan</span>
+                </button>
+            </form>
+
+            <!-- Daftar Ucapan Tamu -->
+            <div class="reveal">
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-800/70">Doa dari Tamu</span>
+                    <span id="wishes-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/15 text-yellow-600">3 Ucapan</span>
+                </div>
+
+                <div id="wishes-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- Item Ucapan Default 1 -->
+                    <div class="bg-white p-4 rounded-2xl border border-yellow-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <h4 class="font-semibold text-sm text-charcoal-900">Dimas &amp; Keluarga</h4>
+                            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Hadir</span>
+                        </div>
+                        <p class="text-xs text-charcoal-800/80 leading-relaxed">
+                            Selamat menempuh hidup baru Yasu &amp; Yurisa! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah selamanya.
+                        </p>
+                        <span class="block text-[10px] text-charcoal-800/40 mt-2">Baru saja</span>
+                    </div>
+
+                    <!-- Item Ucapan Default 2 -->
+                    <div class="bg-white p-4 rounded-2xl border border-yellow-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <h4 class="font-semibold text-sm text-charcoal-900">Aulia Rahma</h4>
+                            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Hadir</span>
+                        </div>
+                        <p class="text-xs text-charcoal-800/80 leading-relaxed">
+                            MasyaAllah ikut bahagia banget! Lancar sampai hari H ya Yurisa cantik &amp; Yasu. Sampai ketemu di Dharmawangsa!
+                        </p>
+                        <span class="block text-[10px] text-charcoal-800/40 mt-2">1 jam yang lalu</span>
+                    </div>
+
+                    <!-- Item Ucapan Default 3 -->
+                    <div class="bg-white p-4 rounded-2xl border border-yellow-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <h4 class="font-semibold text-sm text-charcoal-900">Budi Santoso</h4>
+                            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">Tidak Hadir</span>
+                        </div>
+                        <p class="text-xs text-charcoal-800/80 leading-relaxed">
+                            Selamat berbahagia Yasu dan Yurisa. Mohon maaf berhalangan hadir karena tugas luar kota, doa terbaik menyertai kalian berdua.
+                        </p>
+                        <span class="block text-[10px] text-charcoal-800/40 mt-2">3 jam yang lalu</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 10. FOOTER PENUTUP                                                -->
+        <!-- ================================================================= -->
+        <footer class="px-6 py-14 text-center bg-charcoal-900 text-yellow-100">
+            <p class="text-xs text-yellow-300 max-w-xs mx-auto leading-relaxed mb-6">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+            </p>
+            <h2 class="font-serif text-4xl font-bold text-white mb-2">
+                Yasu <span class="italic font-normal text-yellow-400">&amp;</span> Yurisa
+            </h2>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-yellow-400 mb-8">Terima Kasih</p>
+            <div class="w-16 h-[1px] bg-white/15 mx-auto mb-6"></div>
+            <p class="text-[11px] text-yellow-300/60">
+                Digital Invitation Inspired by Dcreative Style
+            </p>
+        </footer>
+
+        <!-- ================================================================= -->
+        <!-- 11. BOTTOM FLOATING NAVIGATION BAR                                -->
+        <!-- ================================================================= -->
+        <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-charcoal-900/90 backdrop-blur-md border border-yellow-400/30 rounded-full px-3 py-2 shadow-2xl">
+            <ul class="flex items-center justify-around text-yellow-200">
+                <li>
+                    <a href="#home" class="flex flex-col items-center p-1.5 hover:text-yellow-400 transition-colors">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span class="text-[10px] mt-0.5">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#couple" class="flex flex-col items-center p-1.5 hover:text-yellow-400 transition-colors">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                        <span class="text-[10px] mt-0.5">Mempelai</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#event" class="flex flex-col items-center p-1.5 hover:text-yellow-400 transition-colors">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span class="text-[10px] mt-0.5">Acara</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#gallery" class="flex flex-col items-center p-1.5 hover:text-yellow-400 transition-colors">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                        <span class="text-[10px] mt-0.5">Galeri</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#rsvp" class="flex flex-col items-center p-1.5 hover:text-yellow-400 transition-colors">
+                        <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+                        <span class="text-[10px] mt-0.5">Ucapan</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LIGHTBOX GALERI FOTO                                            -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-charcoal-900/95 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <button aria-label="Tutup Preview" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-yellow-500 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Preview Foto" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIVITAS                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // 1. PARSING NAMA TAMU DARI URL (?to=Nama+Tamu)
+        function initGuestName() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestParam = urlParams.get('to') || urlParams.get('guest');
+            if (guestParam && guestParam.trim() !== '') {
+                const formattedName = guestParam.trim();
+                document.getElementById('guest-name-display').textContent = formattedName;
+                document.getElementById('sender-name').value = formattedName;
+            }
+        }
+        initGuestName();
+
+        // 2. Backsound Musik Romantis (Synthesized Piano Arpeggio via Tone.js)
+        let isMusicPlaying = false;
+        let musicLoop = null;
+        let synth = null;
+
+        async function startRomanticMusic() {
+            try {
+                await Tone.start();
+                if (!synth) {
+                    const reverb = new Tone.Reverb({ decay: 4, wet: 0.45 }).toDestination();
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.2, decay: 0.8, sustain: 0.4, release: 2.2 }
+                    }).connect(reverb);
+                    synth.volume.value = -12;
+
+                    // Progresi akor romantis lembut (Fmaj7 - Cmaj7 - Dm7 - Bbmaj7)
+                    const chords = [
+                        ["F4", "A4", "C5", "E5"],
+                        ["C4", "E4", "G4", "B4"],
+                        ["D4", "F4", "A4", "C5"],
+                        ["Bb3", "D4", "F4", "A4"]
+                    ];
+                    let step = 0;
+                    musicLoop = new Tone.Loop((time) => {
+                        const currentChord = chords[step % chords.length];
+                        currentChord.forEach((note, idx) => {
+                            synth.triggerAttackRelease(note, "2n", time + idx * 0.28);
+                        });
+                        step++;
+                    }, "2m");
+                }
+                Tone.Transport.start();
+                musicLoop.start(0);
+                isMusicPlaying = true;
+                updateMusicButtonUI();
+            } catch (err) {
+                console.warn("Audio tidak dapat dimulai otomatis:", err);
+            }
+        }
+
+        function toggleMusic() {
+            if (!isMusicPlaying) {
+                startRomanticMusic();
+            } else {
+                Tone.Transport.pause();
+                isMusicPlaying = false;
+                updateMusicButtonUI();
+            }
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById('music-icon');
+            if (isMusicPlaying) {
+                icon.classList.add('animate-spin-slow');
+            } else {
+                icon.classList.remove('animate-spin-slow');
+            }
+        }
+
+        document.getElementById('btn-music-toggle').addEventListener('click', toggleMusic);
+
+        // 3. BUKA SAMPUL UNDANGAN
+        document.getElementById('btn-open-invitation').addEventListener('click', () => {
+            const cover = document.getElementById('cover-overlay');
+            const body = document.getElementById('main-body');
+            cover.classList.add('opened');
+            body.classList.remove('overflow-hidden');
+            
+            // Mulai musik & jalankan animasi scroll reveal pertama
+            startRomanticMusic();
+            setTimeout(triggerReveal, 300);
+        });
+
+        // 4. COUNTDOWN TIMER KE TANGGAL PERNIKAHAN
+        const weddingDate = new Date("December 20, 2026 08:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').textContent = "00";
+                document.getElementById('cd-hours').textContent = "00";
+                document.getElementById('cd-minutes').textContent = "00";
+                document.getElementById('cd-seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 5. TOAST NOTIFICATION (PENGGANTI ALERT)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+
+        // 6. SALIN NOMOR REKENING (KOMPATIBEL IFRAME)
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 7. FORM RSVP & UCAPAN INTERAKTIF
+        let wishesCount = 3;
+        document.getElementById('wishes-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('sender-name');
+            const statusInput = document.getElementById('attendance');
+            const msgInput = document.getElementById('wish-message');
+
+            const name = nameInput.value.trim();
+            const status = statusInput.value;
+            const message = msgInput.value.trim();
+
+            if (!name || !message) return;
+
+            const badgeClass = status === 'Hadir' 
+                ? 'bg-emerald-100 text-emerald-700' 
+                : 'bg-amber-100 text-amber-700';
+
+            const wishCard = document.createElement('div');
+            wishCard.className = 'bg-white p-4 rounded-2xl border border-yellow-400/50 shadow-sm animate-fade-up';
+            wishCard.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <h4 class="font-semibold text-sm text-charcoal-900">${escapeHTML(name)}</h4>
+                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}">${escapeHTML(status)}</span>
+                </div>
+                <p class="text-xs text-charcoal-800/80 leading-relaxed">${escapeHTML(message)}</p>
+                <span class="block text-[10px] text-yellow-600 font-medium mt-2">Baru saja dikirim</span>
+            `;
+
+            const list = document.getElementById('wishes-list');
+            list.insertBefore(wishCard, list.firstChild);
+
+            wishesCount++;
+            document.getElementById('wishes-count').textContent = `${wishesCount} Ucapan`;
+
+            msgInput.value = '';
+            showToast('Terima kasih atas ucapan & konfirmasinya!');
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // 8. LIGHTBOX GALERI FOTO
+        function openLightbox(src) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 9. SCROLL REVEAL OBSERVER
+        function triggerReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', triggerReveal);
+        window.addEventListener('load', triggerReveal);
+    </script>
+</body>
+</html>
